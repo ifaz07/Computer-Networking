@@ -1,0 +1,8 @@
+﻿For Router1:
+
+
+* en
+* conf t
+* int g0/0
+* ip helper-address 192.168.60.253
+* exit

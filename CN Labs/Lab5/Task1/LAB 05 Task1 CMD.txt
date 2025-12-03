@@ -1,0 +1,41 @@
+LAB 05 Task1 CMD
+
+Router 1(R1):
+
+enter
+en
+conf t
+ip route 172.31.0.0 255.255.255.0 172.31.1.193
+ip route 172.31.1.196 255.255.255.252 172.31.1.193
+ip route 172.31.1.128 255.255.255.192 172.31.1.193
+exit
+show ip route
+
+PC1
+
+ping 172.31.0.254
+ping 172.31.0.0
+ping 172.31.0.254
+Tracert ping 172.31.0.254
+
+
+For R2:
+enter
+en
+conf t
+ip route 172.31.1.0 255.255.255.128 s0/0/0
+ip route 172.31.1.128 255.255.255.192 s0/0/1
+Exit
+show ip route
+Show ip route connected
+Show ip route static
+
+
+For R3:
+en
+conf t
+ip route 0.0.0.0 0.0.0.0 s0/0/1
+Exit
+show ip route
+
+ 

@@ -1,0 +1,127 @@
+router 1 er configuration pc1 e boshe korte parbo
+
+router : 3 main modes
+1. user execution mode: (just router er  moddhe entry dilo)
+ press return
+router>
+
+2. privileged execution mode/hash mode: (router er shob changes and commands ekhane dekha jay, router er statistics)
+router>en
+router#
+
+3. global configuration mode:(user can change anything,password,ip address and all router er)
+router# conf t
+router(config)#
+
+###but mode back kemne korbo? exit use kore
+
+commands:
+# erase startup-config (router er ager shob config clear kore reset disi )
+# reload (router load)
+then ashe ager modified config ki save korbo? no as we want to config from zero
+yes dile ager config shb save kore reload kortou
+
+router e dui type memory thake : 1. ram 2.nvram (not volatile-router off kore dile nvram er kichhu erase hoy na but ram e hoy)
+memory te duita type config file save kora hoy. ram er tar naam running configuration file and nvram e thake startup config file. diff? = jeshob command router e likhbo shob running e save hoy and jeshob manually likho oigula startup e hoy . tai shob running config ke startup config file e convert  kori
+jeno router on korle save thake
+
+hyper terminal session = onno ekta pc er through te router e login
+
+command:
+conf t te jeye "hostname R1" to change the router name router to R1
+
+now the question is how to undo commands?
+simply write no and then the command
+
+DNS- domain name system
+
+ip domain lookup lagbena as lab enviroment e eta lagbena we already know the ip address
+but real life e lagbe as amar router doesnot know the ips
+
+router ip address di chine present naki network e
+
+task 03 step -06
+
+privileged execution mode e enter er password set kora lage
+command: enable secret class (here class is the password) (enable secrect hocche password mode selected)
+but why did we use enable secret instead of enable password ?
+=> privilege mode e router e ja ja command kora hoisilo shob dekha jay and for this command is : show run
+show run dewar pore shob command e jokhon enable secret command ta ashbe tokhon password ta encrypted thakbe ar jodi ami enable password use kortam tahole direct password (class) ta dekhay dito.
+
+step 07 :
+
+message of the day banner is basically router e entry korle ekta welcome message type er so for this first convert into config mode
+then command : banner motd & (motd= message of the day and &= ")
+then write the message and end with &
+ei message ta user mode e dekhachhe
+
+step 08:
+
+for preventing hack we need to set other passwords as well not only in user mode
+ekta router e 5 ta virtual terminal thake so 5 ta virtual hoilo index (0 to 4)
+shob gular pass select korte hobe
+
+commands for console 0 : (line = select)
+(ektai console tai 0 this is not virtual)
+line console 0
+password cisco (pass=cisco)
+login (as dhukar jonno pass set korsi)
+exit
+
+step09:
+
+now doing vty 0 to 4
+commands:
+line vty 0 4
+password cisco (pass=cisco)
+login (as dhukar jonno pass set korsi)
+exit
+
+step 10 :
+
+ shob gula connection up korte hobe as ip address set korinai down ase
+int fa0/0
+ip address ip and subnet musk
+then turn off => no shutdown
+
+step11:
+
+int s0/0/0
+ip address ip and subnet musk
+clock rate 64000 (wan e lomba lomba area thake boro packet pathaite time lagbe, shobgula packet jeno accurate time e pouchhay jeno sequence same thake but r2 te lagbena as ektay set kora thakle arekhtay auto hoy)
+no shutdown( still up hobena as r2 er jonno set kora hoy nai )
+
+step13:
+
+to save the config
+command in priv : copy run start
+
+###########
+
+task5:
+
+step 01: config the host pc1
+pc1 => ip config=> then table theke copy paste
+
+default gateway: router e enter korar ip address jeno jeno packet router e jay from pc
+ 
+task 06:
+ 
+step01:
+show ip route = routing protocols show kore
+step 02:
+show ip interface brief = every port er ip address show kore router er
+step03:4
+host attached to R1: R1 attached with pc1 so pc1 theke ping korbo def gateway but ping kibhabe hoy? ping command check kore dui device er connection thik ase naki packet send kore arki makesure kore work kore naki erokom 4 ta packet pathay
+
+ping command use process: pc1=> command prompt => ping 192.168.1.1 (pc1 def gateway) so answer yes
+
+task 07:
+step 03:
+why? because as router ip set korsi but ekhono networking details dei nai (network routes or device or static routing infos create kori nai )
+
+task 08:
+command gula run kore paste korte hobe doc e for every router
+
+task09 :
+cleanup lagbena tahole 0% ashbe

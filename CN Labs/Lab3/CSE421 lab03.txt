@@ -1,0 +1,178 @@
+CSE421 lab03
+
+lec 11& 12 - ARF lec 13 14
+lec 10- anwe
+
+
+socket programming:
+multiple process run korleo  currently data packet j process er kachhe jawar kotha tar kachhei jabe using ip and port (socket)
+  socket diye connection establish
+client er server socket ta jante hobe , kibhabe? socket address die
+eshob transport lsyer e hochche
+socket programming can be connection oriented or connectionless
+
+connection oriented- connection build kore data exchanging like tcp
+connectionless-without any buildup data transmitting like udp
+
+we will only use tcp
+client and server both side ei need to create sockets , client side e one or more sockets and server side eo same depend kore server type er upor  but for this we will learn only one socket in a server
+
+CLIENT SIDE SOCKET:
+import socket
+ socket()= socket create
+  socket creation:
+ #socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+   #basically address family pass korte hoy and communication type pass
+   korte hoy . address family is basically konta use korte chai
+  ipv4(AF_INET) or ipv6(AF_INET6) and communication type bolte bujhay
+  connection oriented(SOCK_STREAM) or connectionless(SOCK_DGRAM)
+
+connect(hostname/ip_address, port _number) = server er shathe connection established , infos gula server er hobe
+send(message)= server k pathano
+message usually string type hoy , so string ta ke directly client to server send possible na to encode kora lage , and encode korar way = message.encode(' utf-8'), utf-8 (encode format)
+recv(buffer_size)= server er pathano data read kora. message receive kore buffer size e rakha hochche as device e receive er jonno space allocated thake . message ta encoded thake to need to decode , recv(2048). decode('utf-8')
+close()= indicates connection close (terminate)
+
+
+
+SERVER SIDE SOCKET:
+
+import socket
+socket create
+bind(hostname/ip_address, port _number)= server er ip and port fix kore dei so that clients can reach the server
+socket ready
+listen(backlog) => server active . backlog= sometimes ekta server multiple client ekshathe handle na o korte pare, ekta client korte parbe , c1 k jokhon service dichche c2 tokhon ee chachche but server to prbena dite to ekta queue te add rakhbe c2 k, oitai backlog
+accept() => accepts client request basically accepts the connection and returns a pair(conn,address) conn= client's socket object and client's socket address
+#data exchange
+
+many METHODS OF SOCKET:
+socket.gethostname()=> device er host name extract
+socket.gethostbyname(hostname)=> "socket.gethostname()" eita theke j hostname paisi then method call korlei IP address return kore
+ 
+#example
+client's side: localhost: 8080
+
+host=socket.gethostbyname(socket.gethostname())
+port= 6666 (server's
+addr=(host,port) #servers socket address but now the question is server er socket e keno client er IP? keno na coding er time e client and server k eki device e rakhtesi tai client and server er IP same ee hobe
+
+
+server's side: localhost: 6666
+
+host=socket.gethostbyname(socket.gethostname())
+port= 6666
+addr=(host,port) #etao server side socket for binding
+server = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+server.bind(addr)
+server.listen ()
+while True:
+conn,addr= server.accept() #eta basically while loop e dite hoy jeno jokhon ee request ashe o accept kore
+
+
+CONNECTION BUILD DONE
+now message exchange :
+client's side:
+client.send(encoded_message)
+server's sode:
+conn.recv(2048).decode('utf-8') #conn hoilo client er socket object name
+
+suppose server end e 1GB(1000MB) ache , ekhon jodi hardcode kore bole dei jokhon ee client er shathe connected hoba or message recieve er jonno 200MB allocated. to total 5 ta client k dilo to what about the 6th no client? ar to storage nai ? but hardcode is not efficient as client er message size 1MB but server provide kortese 200MB not right . to solve this server ee basically bolbe j or message size koto hobe please tell , o bolar por oi size ta allocate korbe but now the question is client j message size or len pathachche , to ei message size or len info ta store er jonno 16B j assign korsilam already oita te store korbo
+
+client's side:
+server_port= 8080
+format= "utf-8"
+buff_for_msg_len=16
+hostname=socket.gethostname()
+host_ip=socket.gethostbyname(hostanme)
+addr=(host_ip,server_port)
+client= socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+client.connect(addr)
+def msg_to_be_sent(message) #"Hi"
+msg= message.encode(format)
+msg_len= str(len(msg)) #"2" #as server k string format e pathate hoy also amdr created msg ta 1byte we need to make it 16byte
+msg_len= msg_len.encode(format)
+padding= b" " * (buff_for_msg_len- len(msg))
+    b: already encoded byte e achhe msg ta
+msg_len= msg_len + padding (msg ta amra 16len e convert korsi server k pathanor jonno)
+client.send(msg_len) #server ke pathachchi to allocate the size in buffer
+client.send(msg) #original msg send
+print (client.recv(2048).decode(format))  #server er jono size assign kore dilam as multiple server er issjue ta nai
+10. msg_to_be_sent("Hi") #func call
+11.msg_to_be_sent("Disconnect")
+
+
+server's side: localhost: 6666
+
+server_port= 8080
+format= "utf-8"
+buff_for_msg_len=16
+hostname=socket.gethostname()
+host_ip=socket.gethostbyname(hostanme)
+addr=(host_ip,server_port) #etao server side socket for binding
+server = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+server.bind(addr)
+server.listen ()
+while True:
+conn,add= server.accept() #eta basically while loop e dite hoy jeno jokhon ee request ashe o accept kore
+print("connected to", add
+connected= True #client disconnect korte chaile variable False
+while connected: # using loop as one client can send multiple msgs
+   - msg_len= conn.recv(buff_for_msg_len). decode(format)
+   -print("upcoming msg len")
+   -if msg_len: #msg pathale true # check kortesi adou pathais naki msg
+       =>msg_len= int(msg_len) #as buffer size was int
+       => msg= conn.recv(msg_len). decode(format) #main msg recv
+       =>if msg= "Disconnect":
+           connected=False
+           print ("teminating connection with ", add)
+           conn.send("Thes session terminated".encode(format)
+
+       => else:
+            print(msg)
+            conn.send("server recvied msg" .encode(format))
+ 
+conn.close()
+
+
+CODE DONE
+terminal e
+server end
+python server.py #server e connection establish
+client end
+python server.py
+
+what if client multiple msg pathabe tokhon ki change ?
+=> client.py e func er baire wkta inifnite loop nite hobe
+  While True:
+    user_input= input("enter:")
+    msg_to_be_sent(user_input)
+    if user_input == "Disconnect"
+break
+
+
+kono msg e kichhu count korte hole or check korte hole korbo server end e
+while - if - if er else part e :
+numbers= "0123456789"
+counter=0
+for char in msg:
+  if char in number:
+     counter+=1
+if counter>0:
+   conn.send("i got number".encode(format))
+   ..................
+
+
+
+Multithreading
+uporer code just single client handle korar jonno
+multiple hoile thread use korbo basically parallel executing
+
+server.py
+import thread
+first while loop k func banay felbo like a serve_a_client
+and last e loop while
+while True:
+  conn,add= server.accept()
+  thread= threading.Thread(target=server_a_client, args=(conn,add))
+  thread.start() #client1
+ 

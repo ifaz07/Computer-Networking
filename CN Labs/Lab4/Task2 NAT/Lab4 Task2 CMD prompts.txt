@@ -1,0 +1,30 @@
+﻿Cmd prompt for Router 2:
+
+
+* en
+* conf t
+* ip access-list standard R2NAT
+* permit 192.168.10.0 0.0.0.255
+* permit 192.168.20.0 0.0.0.255
+* permit 192.168.30.0 0.0.0.255
+* exit
+
+
+* ip nat pool R2POOL ?
+* ip nat pool R2POOL 209.165.202.129 209.165.202.129 netmask 255.255.255.252
+* ip nat inside source list R2NAT pool R2POOL overload 
+
+
+* R2(config)#int Fa0/0
+* R2(config-if)#ip nat inside
+* R2(config-if)#exit
+* R2(config)#int Se0/0/0                       
+* R2(config-if)#ip nat inside
+* R2(config-if)#exit
+* R2(config)#int Se0/0/1
+* R2(config-if)#ip nat inside
+* R2(config-if)#exit
+* R2(config)#int Se0/1/0
+* R2(config-if)#ip nat outside
+* R2(config-if)#exit
+* ip nat inside source static 192.168.20.254 209.165.202.130
